@@ -1,19 +1,18 @@
 let active=null,face=null,seen=-Infinity,stable='',repeat=0,lastGesture=-Infinity
-let heartHeld=false,heartMissing=0
+let cameraStatus="",heartHeld=false,heartMissing=0
 const video=document.createElement('video')
 video.muted=true
-function state(text){
+function state(text,tip=""){
  const mouse=prefs.mode==='mouse'
  if(mouse)text='鼠标跟随中'
- $('#status').textContent=text
- $('#camera').disabled=mouse
- $('#camera').textContent=mouse?'摄像头已关闭':active?'关闭摄像头':'开启摄像头'
- $('#eye span').textContent=mouse||active?text:'开启互动'
+ cameraStatus=text
+ $('#eye span').textContent=mouse||active?text:'设置'
  $('#eye').classList.toggle('live',!!active)
  $('#eye').classList.toggle('mouse',mouse)
- pet.send('state',{text,on:!!active})
+ $('#eye').title='桌宠设置 · '+text
+ pet.send('state',{text,on:!!active,tip})
 }
-function stop(text='摄像头已关闭'){
+function stop(text='摄像头已关闭',tip=''){
  const old=active
  active=null;face=null;seen=-Infinity;stable='';repeat=0
  heartHeld=false;heartMissing=0
@@ -21,13 +20,13 @@ function stop(text='摄像头已关闭'){
  old?.worker.terminate()
  old?.stream?.getTracks().forEach(t=>t.stop())
  video.srcObject=null
- state(text)
+ state(text,tip)
 }
 function fail(s,e){
  if(s!==active)return
  console.error(String(e))
  const reason=({NotAllowedError:'请在 Windows 设置中允许桌面应用使用摄像头',NotReadableError:'摄像头被占用，请关闭其他摄像应用',NotFoundError:'未找到摄像头，请检查设备'})[e.name]||'识别启动失败，请重新开启'
- stop('摄像头未连接');say(reason,5200);$('#tip').textContent=reason
+ stop('摄像头未连接',reason);say(reason,5200)
 }
 function receive(data){
  const now=performance.now()
@@ -46,13 +45,13 @@ function receive(data){
   }
  }
  const msg=now-seen<660?'双眼跟踪中':'寻找人脸'
- if($('#status').textContent!==msg)state(msg)
+ if(cameraStatus!==msg)state(msg)
 }
 async function toggleCamera(){
  if(prefs.mode==='mouse')return
  if(active){stop();say('摄像头已关闭');return}
  const s=active={worker:new Worker('vision.js')}
- state('正在启动');$('#tip').textContent='画面只在本机处理，不录制'
+ state('正在启动')
  const watch=()=>{clearTimeout(s.watch);s.watch=setTimeout(()=>fail(s,Error('timeout')),18000)}
  watch()
  async function pump(){

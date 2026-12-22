@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),canvas=$('#model'),panel=$('section'),bubble=$('#bubble')
+const $=s=>document.querySelector(s),canvas=$('#model'),bubble=$('#bubble')
 
 let prefs,app,model,timer,acting,down,pointer={x:-100,y:0},inside=true
 function say(text,ms=2100){
@@ -14,64 +14,49 @@ function react(k){
 }
 function layout(){
  if(!model)return
- app.renderer.resize(innerWidth,innerHeight)
+ if(app.screen.width!==innerWidth||app.screen.height!==innerHeight)app.renderer.resize(innerWidth,innerHeight)
  model.anchor.set(.5,0)
  model.scale.set(innerHeight*(prefs.full?1.08:2.72)/model.internalModel.height)
  model.position.set(innerWidth*(prefs.full ? .47 : .50),-innerHeight*(prefs.full ? .045 : .16))
+ // Resizing clears WebGL. Redraw before the next animation tick, even during a slider drag.
+ app.render()
 }
 function settings(p){
  const wasMouse=prefs?.mode==='mouse',mouse=p.mode==='mouse'
  prefs=p
  document.body.classList.toggle('full-body',p.full)
- for(const k of ['full','top'])$('#'+k).classList.toggle('on',p[k])
- for(const btn of document.querySelectorAll('.modes button')){
-  const selected=btn.id===p.mode
-  btn.classList.toggle('on',selected)
-  btn.setAttribute('aria-pressed',String(selected))
- }
  if(mouse){
   if(!wasMouse){acting=null;bubble.style.opacity=0}
   stop()
-  $('#tip').textContent='切换到「看着我」或「模仿双眼」可开启'
- }else if(wasMouse){
-  state('摄像头已关闭')
-  $('#tip').textContent='画面只在本机处理，不录制'
- }
- $('#full').textContent=p.full?'半身':'全身'
+ }else if(wasMouse)state('摄像头已关闭')
  layout()
 }
-function showPanel(){panel.hidden=!panel.hidden;if(!panel.hidden)bubble.style.opacity=0}
+function showPanel(){pet.send('panel')}
 function ui(){
  settings(prefs)
  dailyUI()
- setupCompanion()
- $('#dress').onclick=()=>{panel.hidden=true;pet.send('dress')}
- $('#camera').onclick=()=>{if(!active)panel.hidden=true;toggleCamera()}
- $('#eye').onclick=showPanel;$('#close').onclick=showPanel
- for(const k of ['top','full','quit'])$('#'+k).onclick=()=>pet.send(k)
- for(const btn of document.querySelectorAll('.modes button'))btn.onclick=()=>pet.send('mode',btn.id)
- for(const [key,a] of Object.entries(actions)){
-  const btn=document.createElement('button')
-  if(key==='Heart')btn.title='单手拇指与食指交叉，或双手合成爱心'
-  btn.textContent=a[0]+' '+a[1];btn.onclick=()=>{panel.hidden=true;react(key)}
-  $('#demos').append(btn)
- }
+ $('#eye').onclick=showPanel
+ let zoomTimer
  pet.listen((k,v)=>{
   if(k==='daily'||k==='reaction'||k==='notice')dailyEvent(k,v)
   if(k==='pointer')pointer=v
-  if(k==='panel')showPanel()
+  if(k==='zoomed'){
+   const hint=$('#zoomHint')
+   hint.textContent=v+'%';hint.hidden=false
+   clearTimeout(zoomTimer);zoomTimer=setTimeout(()=>hint.hidden=true,850)
+  }
+  if(k==='demo'&&Object.hasOwn(actions,v))react(v)
+  if(k==='preview')previewIdle(repertoire.scenes.find(scene=>scene.name===v))
   if(k==='settings')settings(v)
   if(k==='rhythm')receiveRhythm(v)
   if(k==='cancelStroke')releaseRight()
   if(k==='companion'){
    if(v.interval!==prefs.companion.interval)idleDue=0
-   prefs.companion=v;syncCompanion()
+   prefs.companion=v
   }
-  if(k==='dismissPanel')panel.hidden=true
   if(k==='wardrobe'){
    if(v.energy!==prefs.look.energy)idleDue=0
    prefs.look=v
-   syncCompanion()
   }
   if(k==='perform')perform(v)
   if(k==='camera')toggleCamera()
@@ -86,7 +71,6 @@ function ui(){
  canvas.onpointerdown=e=>{
   if(e.button===2&&!down){pressRight(e);return}
   if(e.button!==0||stroke)return
-  if(!panel.hidden){panel.hidden=true;return}
   down={x:e.screenX,y:e.screenY,moved:false}
   canvas.setPointerCapture(e.pointerId)
   pet.send('drag',true)
@@ -103,7 +87,7 @@ function ui(){
   down=null
  }
  canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=window.onblur=release
- canvas.onwheel=e=>{if(!stroke)pet.send('size',-e.deltaY)}
+ canvas.onwheel=e=>{if(!stroke&&!down&&e.deltaY)pet.send('size',-e.deltaY)}
  window.onbeforeunload=()=>{if(active)stop()}
 }
 let hitTime=0
@@ -198,7 +182,7 @@ async function boot(){
  app.ticker.add(()=>model.update(app.ticker.deltaMS))
  app.renderer.on('postrender',checkHit)
  app.start()
- say('右键轻点打开面板 · 按住滑动摸头',5800)
+ say('右键设置 · 滚轮缩放 · 按住右键摸头',5800)
  await pet.daily({op:'ready'})
 }
 boot().catch(e=>{console.error(e.message,e.stack);bubble.style.opacity=1;bubble.textContent='加载失败，请检查模型、Cubism Core 和显卡。右键可退出。'})

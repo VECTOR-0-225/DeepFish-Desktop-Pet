@@ -43,7 +43,6 @@ function beginStory(steps,props,kind,now){
  deferIdle(now)
 }
 function previewIdle(scene){
- panel.hidden=true
  if(notice||acting?.daily&&performance.now()-acting.at<2500)return
  acting=null;bubble.style.opacity=0
  beginStory(scene?.steps||[actionStep(new Date().getHours())],scene?.props,'preview',performance.now())
@@ -191,7 +190,7 @@ function storyFrame(now,set){
 }
 function companionFrame(now,dt,set){
  const hand=strokeFrame(dt)
- const busy=!!(acting||notice||down||stroke?.engaged||!panel.hidden)
+ const busy=!!(acting||notice||down||stroke?.engaged)
  const quiet=prefs.look.energy==='quiet'||studying
  if(story&&(busy||story.kind==='auto'&&quiet))cancelStory()
  if(quiet||busy)deferIdle(now)

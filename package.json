@@ -1,6 +1,6 @@
 {
   "name": "@vector-0-225/deepfish-desktop-pet",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "大肥鱼 Windows Live2D 桌宠源码及本地构建工具",
   "repository": {
     "type": "git",
@@ -18,7 +18,7 @@
   "scripts": {
     "build": "node scripts/build.cjs",
     "build:portable": "node scripts/build.cjs --portable",
-    "test": "node tests/test-daily.js && node tests/hand-check.cjs && node tests/trioUnit.cjs"
+    "test": "node tests/test-daily.js && node tests/hand-check.cjs && node tests/trioUnit.cjs && node tests/geometry.cjs"
   },
   "engines": { "node": ">=20" }
 }

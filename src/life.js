@@ -30,12 +30,12 @@ function perform(key,auto=false){
  const pose=[null,null,null,hand?.[3],hand?.[4],...(v.keys||[])]
  acting={key,pose,at:performance.now(),v,auto}
  deferIdle(acting.at)
- if(!auto){panel.hidden=true;bubble.style.opacity=0}
+ if(!auto)bubble.style.opacity=0
 }
 function life(now,mouse,faceTracked){
  const quiet=prefs.look.energy==='quiet'||studying
  if(acting&&now-acting.at>1000*(acting.v?.duration||3.05))acting=null
- if(acting?.auto&&(quiet||notice||!panel.hidden))acting=null
+ if(acting?.auto&&(quiet||notice))acting=null
  const t=now/1000,s=acting?(now-acting.at)/1000:100
  const v=acting?.v||(acting?.key==='Heart'?performances.heart:null)
  const intensity=quiet ? .16 : prefs.look.energy==='lively' ? 1.18 : .8

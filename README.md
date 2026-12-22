@@ -30,9 +30,10 @@ Windows 程序未做代码签名，下载页提供 SHA256SUMS.txt。非官方同
 
 | 操作 | 效果 |
 | --- | --- |
-| 右键短按 | 打开互动面板，可试演手势、切换跟随模式、调整待机与音乐设置 |
+| 右键轻点大肥鱼或点击设置图标 | 打开独立的设置窗口，按住顶部标题栏拖动，按 Esc 关闭。窗口会记住上次的位置 |
 | 按住右键在头脸上来回移动 | 白手跟随光标，摸到两侧会眨眼，摸久了会脸红，松手后的反应随时长变化 |
-| 左键拖动、滚轮缩放 | 移动宠物、调整大小，也能在面板切换半身或全身 |
+| 左键拖动大肥鱼、滚动滚轮 | 移动桌宠或按 5% 的步长缩放 |
+| 调整「桌宠大小」 | 拖动滑杆或点 − / + 调整，点「重置」恢复 100%。可调 40% 到 200%，上限随屏幕可用空间调整，重启后保留大小 |
 | 选择「只跟随鼠标」 | 用鼠标控制头部和双眼，关闭摄像头 |
 | 开启摄像头 | 追踪人脸、模仿双眼，识别举手、食指、点赞、比耶、握拳和比心 |
 | 播放音乐 | 根据节奏摇摆和换表情，支持三档强度。网页音乐需单独勾选「浏览器网页」 |
@@ -40,9 +41,10 @@ Windows 程序未做代码签名，下载页提供 SHA256SUMS.txt。非官方同
 在「待机与音乐」里可以试演 11 种小动作和 20 段小剧场，调整待机间隔与整点报时。「装扮与动作」提供眼镜、兔牙、钢盆帽等搭配。日常工具支持番茄专注、待办清单、日程提醒、正倒计时、习惯打卡和周期提醒。
 
 <p align="center">
-  <img src="docs/preview/待机与音乐预览.png" width="34%" alt="待机与音乐面板">
-  <img src="docs/preview/装扮与动作预览.png" width="24%" alt="装扮与动作面板">
-  <img src="docs/preview/日常工具预览.png" width="28%" alt="日常工具与番茄钟">
+  <img src="docs/preview/桌宠设置预览.png" width="24%" alt="大小调节和手势互动">
+  <img src="docs/preview/待机与音乐预览.png" width="24%" alt="待机与音乐面板">
+  <img src="docs/preview/装扮与动作预览.png" width="21%" alt="装扮与动作面板">
+  <img src="docs/preview/日常工具预览.png" width="25%" alt="日常工具与番茄钟">
 </p>
 
 [阅读完整使用说明](docs/使用说明.txt)
@@ -52,7 +54,7 @@ Windows 程序未做代码签名，下载页提供 SHA256SUMS.txt。非官方同
 开发者包 `@vector-0-225/deepfish-desktop-pet` 提供源码和 `deepfish-build` 构建命令。请先准备下文的 Windows 工具链。已获包读取权限且[登录 GitHub npm 注册表](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry)的用户可以在项目目录执行以下命令。
 
 ```powershell
-npm install --registry=https://npm.pkg.github.com @vector-0-225/deepfish-desktop-pet@1.0.0
+npm install --registry=https://npm.pkg.github.com @vector-0-225/deepfish-desktop-pet
 npx deepfish-build --portable
 ```
 
@@ -86,9 +88,10 @@ node scripts/build.cjs
 node tests/test-daily.js
 node tests/hand-check.cjs
 node tests/trioUnit.cjs
+node tests/geometry.cjs
 ```
 
-覆盖计时与提醒、比心关键点、待机动作、报时、摸头时长和模拟节拍。实际跟拍效果取决于播放软件、音量和歌曲节奏。
+覆盖缩放、窗口定位、计时与提醒、比心关键点、待机动作、报时、摸头时长和模拟节拍。实际跟拍效果取决于播放软件、音量和歌曲节奏。
 
 ## 隐私和本地数据
 

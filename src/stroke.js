@@ -8,7 +8,7 @@ function headPoint(x,y){
 }
 function pressRight(e){
  const {clientX:x,clientY:y,pointerId:id}=e
- stroke={x,y,id,started:panel.hidden&&headPoint(x,y).on,travel:0,moving:0,deep:0,shy:0,peak:0,side:0,
+ stroke={x,y,id,started:headPoint(x,y).on,travel:0,moving:0,deep:0,shy:0,peak:0,side:0,
   stamp:e.timeStamp,velocity:0,lastX:x,engaged:false}
  canvas.setPointerCapture(id)
 }
@@ -70,7 +70,7 @@ function strokeFrame(dt){
  p.velocity+=(vx-p.velocity)*damping
  p.lastX=p.x
  const hand=$('#glove')
- const size=Math.max(34,rx*.74)
+ const size=Math.max(Math.min(34,innerHeight*.12),rx*.74)
  hand.style.width=size+'px'
  hand.style.transform='translate('+p.x+'px,'+p.y+'px) translate(-50%,-55%) rotate('+(-40+13*clamp(u))+'deg) scaleY('+(1-.22*Math.min(1,u*u+v*v))+')'
  const pause=Math.max(0,(performance.now()-p.stamp)/1000)

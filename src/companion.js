@@ -51,9 +51,7 @@ function badge(){
  b.title=list.join('  ')||'打开日常工具'
 }
 function dailyUI(){
- $('#openDesk').onclick=()=>{panel.hidden=true;pet.send('tools')}
  $('#daily').onclick=()=>{
-  panel.hidden=true
   pet.send('tools',$('#daily').dataset.tab||undefined)
  }
  $('#noticeText').onclick=()=>{if(notice)pet.send('tools',notice.tab)}
@@ -78,7 +76,6 @@ function dailyEvent(k,v){
   $('#next').hidden=v.source!=='focus'
   $('#next').textContent=v.kind==='break'?'开始休息':'继续专注'
   if(v.fresh){
-   panel.hidden=true
    bubble.style.opacity=0
    celebrate([v.kind])
   }

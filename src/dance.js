@@ -1,54 +1,9 @@
 let rhythm={kind:0,bpm:0,at:-Infinity}
 const dance={amount:0,phase:0,mood:-1,left:30,bag:[],prev:-1,bpm:0,pulse:0}
 const strengths={soft:[.4,2],normal:[.45,1.6],strong:[.5,1.2]}
-function showRhythm(){
- const {players,web}=prefs.companion
- const {kind,bpm}=rhythm
- const name=kind===1?'音乐软件':'浏览器'
- const on=players||web
- $('#listening').classList.toggle('heard',on&&!!bpm)
- $('#musicState').textContent= !on?'已关闭 · 勾选上方来源即可开启':
-   kind===-3?'无法读取播放状态，正在重试':
-   kind===-2?'节拍组件未启动，正在重试':kind===-1?'等待连接音箱或耳机':
-   !kind?'等待播放 · 只在本机分析节奏':
-   !bpm?name+' · 正在找节拍':name+' · '+bpm+' BPM'+(studying?' · 专注中':'')
-}
 function receiveRhythm(value){
- const now=performance.now()
  if(value.hit)dance.pulse=1
- rhythm={...value,at:now}
- showRhythm()
-}
-function syncCompanion(){
- const c=prefs.companion
- for(const k of ['chime','players','web'])$('#'+k).checked=c[k]
- $('#interval').value=prefs.look.energy==='quiet'?0:c.interval
- $('#strength').value=c.strength
- showRhythm()
-}
-function setupCompanion(){
- for(const tab of ['live','idle'])$('#'+tab+'Tab').onclick=()=>{
-  for(const t of ['live','idle']){
-   $('#'+t+'Pane').hidden=t!==tab
-   $('#'+t+'Tab').setAttribute('aria-pressed',String(t===tab))
-  }
-  panel.scrollTop=0
-  showRhythm()
- }
- for(const k of ['chime','players','web','strength'])$('#'+k).onchange=e=>{
-  pet.send('companion',{[k]:k==='strength'?e.target.value:e.target.checked})
- }
- $('#interval').onchange=e=>{
-  const interval=Number(e.target.value)
-  const energy=!interval?'quiet':interval<=30?'lively':'normal'
-  if(energy!==prefs.look.energy)pet.send('wardrobe',{...prefs.look,energy})
-  if(interval)pet.send('companion',{interval})
- }
- for(const scene of repertoire.scenes)$('#scene').add(new Option(scene.name,scene.name))
- $('#scene').value='跳舞'
- $('#tryIdle').onclick=()=>previewIdle()
- $('#tryScene').onclick=()=>previewIdle(repertoire.scenes.find(s=>s.name===$('#scene').value))
- syncCompanion()
+ rhythm={...value,at:performance.now()}
 }
 function danceFace(dt){
  dance.left-=dt

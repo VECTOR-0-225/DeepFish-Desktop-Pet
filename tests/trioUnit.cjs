@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const root='./src/'
 const {Pulse,options}=require('../src/music')
 const sandbox={assert,console,document:{querySelector(){return {}}},performance,innerWidth:520,innerHeight:500,
- say(){},clearTimeout(){},setTimeout(){},timer:0,notice:null,panel:{hidden:true},bubble:{style:{}},acting:null,studying:false,down:null,
+ say(){},clearTimeout(){},setTimeout(){},timer:0,notice:null,bubble:{style:{}},acting:null,studying:false,down:null,
  canvas:{classList:{remove(){},add(){}},hasPointerCapture(){return false}},$(){return {style:{},setAttribute(){},removeAttribute(){},classList:{toggle(){}}}},
  prefs:{look:{energy:'normal',glass:'auto'},companion:options()},clamp:x=>Math.min(1,Math.max(-1,x))}
 const src=['life','motion','repertoire','idle','stroke','dance'].map(n=>fs.readFileSync(root+n+'.js','utf8')).join('\n')

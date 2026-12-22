@@ -17,30 +17,7 @@
 <button id="noticeText" title="查看详情"><strong></strong><span></span></button>
 <div><button id="later">5 分钟后</button><button id="next">开始休息</button><button id="got">知道了</button></div>
 </aside>
-<button id="eye" title="打开互动面板"><i></i><span>开启互动</span></button>
-<section hidden>
-<header><img src="model/大肥鱼.png"><div><b>大肥鱼</b><small id="status">摄像头已关闭</small></div><button id="dress">装扮与动作</button><button id="close" title="收起">×</button></header>
-<nav><button id="liveTab" aria-pressed="true">互动与手势</button><button id="idleTab" aria-pressed="false">待机与音乐</button></nav>
-<div id="livePane">
-<button id="camera">开启摄像头</button>
-<p id="tip">画面只在本机处理，不录制</p>
-<div class="modes" role="group" aria-label="跟随模式"><button id="follow">看着我</button><button id="mirror">模仿双眼</button><button id="mouse">只跟随鼠标</button></div>
-<h4>手势互动 <small>也可以点按试试</small></h4>
-<div id="demos"></div>
-</div>
-<div id="idlePane" hidden>
- <div class="line"><strong>待机表演</strong><label><input type="checkbox" id="chime">整点报时</label></div>
- <div class="line"><select id="interval" aria-label="待机频率">
- <option value="0">安静 · 暂停待机</option><option value="15">每 15 秒</option><option value="30">每 30 秒</option><option value="60">每 1 分钟</option><option value="180">每 3 分钟</option><option value="300">每 5 分钟</option><option value="600">每 10 分钟</option>
- </select><button id="tryIdle">试试小动作</button></div>
- <div class="line"><select id="scene" aria-label="待机小剧场"></select><button id="tryScene">演小剧场</button></div>
- <div class="line musicLine"><strong>随音乐摇摆</strong>
- <select id="strength" aria-label="摇摆强度"><option value="soft">柔和</option><option value="normal">标准</option><option value="strong">激烈</option></select></div>
- <div class="line sources"><label><input type="checkbox" id="players">音乐软件</label><label><input type="checkbox" id="web">浏览器网页</label></div>
- <div class="line" id="listening" role="status"><span aria-hidden="true">♫</span><span id="musicState"></span></div>
- <p>按住右键在头上来回移动，试试摸头</p>
-</div>
-<footer><button id="openDesk">日常</button><button id="full">全身</button><button id="top">置顶</button><button id="quit">退出</button></footer>
-</section>
+<button id="eye" title="桌宠设置" aria-label="桌宠设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5m4 0h7M4 17h9m4 0h3"/><circle cx="11" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span>设置</span><i></i></button>
+<output id="zoomHint" aria-live="polite" hidden></output>
 <script src="lib/core.js"></script><script src="lib/pixi.min.js"></script><script src="lib/cubism4.js"></script><script src="motion.js"></script><script src="camera.js"></script><script src="organizer.js"></script><script src="companion.js"></script><script src="life.js"></script><script src="repertoire.js"></script><script src="idle.js"></script><script src="stroke.js"></script><script src="dance.js"></script><script src="pet.js"></script>
 </body></html>
