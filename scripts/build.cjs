@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 'use strict'
 const fs = require('node:fs')
 const path = require('node:path')
@@ -6,12 +7,19 @@ const { execFileSync } = require('node:child_process')
 const adaptColors = require('./colors.cjs')
 
 const root = path.resolve(__dirname, '..')
-const cache = path.join(root, '.cache')
-const output = path.join(root, 'dist')
+const version = require('../package.json').version
+const portable = process.argv.includes('--portable')
+if (process.argv.includes('--help')) {
+  console.log('deepfish-build [--portable]\n默认构建到当前目录的 dist，需要 CUBISM_CORE。')
+  console.log('--portable 构建到 .release，排除角色模型和 Cubism Core。详见仓库 README。')
+  process.exit(0)
+}
+const cache = path.resolve('.cache')
+const output = portable ? path.resolve('.release', 'DeepFish-Desktop-Pet-v' + version + '-win-x64') : path.resolve('dist')
 const runtime = path.join(output, 'runtime')
 const app = path.join(runtime, 'resources', 'app')
 const lib = path.join(app, 'lib')
-const core = path.resolve(process.env.CUBISM_CORE || path.join(root, 'vendor', 'live2dcubismcore.min.js'))
+const core = path.resolve(process.env.CUBISM_CORE || path.join('vendor', 'live2dcubismcore.min.js'))
 const csc = path.join(process.env.SystemRoot || 'C:\\Windows', 'Microsoft.NET', 'Framework64', 'v4.0.30319', 'csc.exe')
 
 const downloads = {
@@ -70,7 +78,8 @@ function unpack(archive, files) {
 }
 
 if (process.platform !== 'win32' || process.arch !== 'x64') throw Error('请在 Windows x64 上构建')
-if (!fs.existsSync(core) || !fs.readFileSync(core, 'utf8').includes('Live2DCubismCore')) {
+if (portable && fs.existsSync(output)) throw Error('发布目录已存在。请先移动旧目录再构建。')
+if (!portable && (!fs.existsSync(core) || !fs.readFileSync(core, 'utf8').includes('Live2DCubismCore'))) {
   throw Error('请先从 Live2D 官方 SDK for Web 获取 Core，放到 vendor/live2dcubismcore.min.js 或设置 CUBISM_CORE')
 }
 if (!fs.existsSync(csc)) throw Error('缺少 .NET Framework 4.x 的 csc.exe')
@@ -80,8 +89,12 @@ for (const [name, [url, hash]] of Object.entries(downloads)) fetchDependency(nam
 
 fs.mkdirSync(lib, { recursive: true })
 run('tar.exe', ['-xf', path.join(cache, 'electron.zip'), '-C', runtime, '--exclude', 'resources/default_app.asar'])
-fs.cpSync(path.join(root, 'src'), app, { recursive: true })
-fs.copyFileSync(core, path.join(lib, 'core.js'))
+for (const name of fs.readdirSync(path.join(root, 'src'))) {
+  if (/^[a-z0-9_-]+\.(?:js|css|html)$/i.test(name) || ['package.json','rhythm.cpp'].includes(name)) {
+    fs.copyFileSync(path.join(root, 'src', name), path.join(app, name))
+  }
+}
+if (!portable) fs.copyFileSync(core, path.join(lib, 'core.js'))
 for (const name of ['face.task', 'hand.task']) fs.copyFileSync(path.join(cache, name), path.join(lib, name))
 unpack('pixi.tgz', { 'dist/browser/pixi.min.js': 'pixi.min.js', LICENSE: 'Pixi-LICENSE.txt' })
 unpack('live.tgz', { 'dist/cubism4.js': 'cubism4.js', LICENSE: 'Live2D-display-LICENSE.txt' })
@@ -95,18 +108,25 @@ for (const mode of ['', '_nosimd']) {
 unpack('vision.tgz', vision)
 
 // Keep the installed project's original G: default. Override at build time for another local model location.
-if (process.env.DEEPFISH_MODEL_DIR) {
+if (!portable && process.env.DEEPFISH_MODEL_DIR) {
   const model = path.resolve(process.env.DEEPFISH_MODEL_DIR)
   if (!fs.existsSync(path.join(model, '大肥鱼.model3.json'))) throw Error('DEEPFISH_MODEL_DIR 中缺少大肥鱼.model3.json')
   const entry = path.join(app, 'main.js')
   const original = fs.readFileSync(entry, 'utf8')
-  const changed = original.replace(/^const root=String\.raw.*$/m, () => 'const root=' + JSON.stringify(model))
-    .replace('请检查 G 盘是否已连接，', '请检查模型路径，')
+  const changed = original.replace(/^const defaultModel=String\.raw.*$/m, () => 'const defaultModel=' + JSON.stringify(model))
+  if (original === changed) throw Error('模型路径设置失败')
   fs.writeFileSync(entry, changed)
 }
 run('g++.exe', ['rhythm.cpp', '-std=c++17', '-O2', '-static', '-s', '-o', 'rhythm.exe', '-lole32', '-luuid'], app)
 run(csc, ['/nologo', '/target:winexe', '/optimize+', '/codepage:65001', '/reference:System.Windows.Forms.dll',
   '/out:' + path.join(output, '大肥鱼桌宠.exe'), path.join(root, 'launcher', 'StartPet.cs')])
 fs.copyFileSync(path.join(root, 'docs', '使用说明.txt'), path.join(output, '使用说明.txt'))
-fs.copyFileSync(path.join(root, 'licenses', 'DeepFish-LICENSE.txt'), path.join(output, 'DeepFish-LICENSE.txt'))
-console.log('构建完成，双击 dist\\大肥鱼桌宠.exe 启动。')
+for (const file of ['DeepFish-LICENSE.txt', 'MediaPipe-LICENSE.txt', 'THIRD-PARTY.txt']) {
+  fs.copyFileSync(path.join(root, 'licenses', file), path.join(output, file))
+}
+if (portable) {
+  const extras = fs.readdirSync(output, { recursive: true }).filter(file =>
+    /(^|[\\/])(core\.js|live2dcubismcore[^\\/]*\.js|daily\.json|position\.json|DeepSeek|\.env)|\.(moc3|model3\.json|motion3\.json)$/i.test(file))
+  if (extras.length) throw Error('发布目录包含禁止打包的文件 ' + extras.join(', '))
+}
+console.log('构建完成 ' + output)

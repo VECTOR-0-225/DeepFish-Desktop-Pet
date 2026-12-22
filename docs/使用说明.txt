@@ -1,6 +1,13 @@
 大肥鱼桌宠   /   DeepSeek-chan
 
-双击「大肥鱼桌宠.exe」。请将启动器和 runtime 文件夹放在一起，保持模型目录的原有结构。默认模型位置为 G:\DeepSeek免费公皮\DeepSeek，也可以在构建时用 DEEPFISH_MODEL_DIR 指定。启动时默认关闭摄像头。
+首次使用 Windows 下载包
+1. 完整解压 ZIP 到可写目录，保留「大肥鱼桌宠.exe」和 runtime 的相对位置。
+2. 按原作者说明下载角色模型 https://www.bilibili.com/video/BV1KmxY66EZ3/
+   把完整的 DeepSeek 文件夹放在启动器旁边，确认能找到 DeepSeek\大肥鱼.model3.json 和 DeepSeek\Animation。请勿重新分发模型。
+3. 从 https://www.live2d.com/sdk/download/web/ 获取官方 Cubism SDK for Web。把 Core\live2dcubismcore.min.js 直接放在「大肥鱼桌宠.exe」旁边，无需改名。请仅使用官方来源的文件。
+4. 双击「大肥鱼桌宠.exe」。首次启动不会打开摄像头。
+
+本地源码构建若已包含 Core，可以跳过第 3 步。优先读取启动器旁的模型目录，其次使用构建时指定的 DEEPFISH_MODEL_DIR 或原有路径 G:\DeepSeek免费公皮\DeepSeek。
 
 快速上手
 • 右键点她或点击「开启互动」，打开面板。点击「开启摄像头」，状态显示「双眼跟踪中」后，试着左右移动。再次打开面板即可关闭摄像头。

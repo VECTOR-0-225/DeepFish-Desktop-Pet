@@ -7,7 +7,24 @@ Windows 上的 Live2D 桌面伙伴。按住鼠标右键摸摸她的头，播放�
   <img src="docs/preview/比心反应预览.png" width="40%" alt="识别比心手势后的爱心眼">
 </p>
 
-**本仓库提供源码和 Windows 构建脚本。** 完整角色模型和 Live2D Cubism Core 需要从原作者及 Live2D 官网分别获取，获取方式见下方。非官方同人项目，未接入 Agent。
+[**下载 Windows x64 便携版**](https://github.com/VECTOR-0-225/DeepFish-Desktop-Pet/releases/latest)　·　[GitHub Packages](https://github.com/VECTOR-0-225/DeepFish-Desktop-Pet/packages)　·　[使用说明](docs/使用说明.txt)
+
+## 下载后怎么启动
+
+在 Releases 中选择以 `win-x64.zip` 结尾的文件并完整解压。便携版已包含运行环境，无需安装编译器。请从[角色原作者](https://www.bilibili.com/video/BV1KmxY66EZ3/)获取模型，从 [Live2D 官网](https://www.live2d.com/sdk/download/web/)获取 Cubism SDK for Web，将文件按下图放好，再双击启动器。
+
+```text
+大肥鱼桌宠.exe
+runtime/
+live2dcubismcore.min.js    ← SDK 的 Core 目录中获取
+DeepSeek/                  ← 保留完整模型目录
+  大肥鱼.model3.json
+  大肥鱼.png
+  Animation/
+  ...
+```
+
+Windows 程序未做代码签名，下载页提供 SHA256SUMS.txt。非官方同人项目，未接入 Agent。
 
 ## 和她互动
 
@@ -30,6 +47,17 @@ Windows 上的 Live2D 桌面伙伴。按住鼠标右键摸摸她的头，播放�
 
 [阅读完整使用说明](docs/使用说明.txt)
 
+## GitHub Packages
+
+开发者包 `@vector-0-225/deepfish-desktop-pet` 提供源码和 `deepfish-build` 构建命令。请先准备下文的 Windows 工具链。已获包读取权限且[登录 GitHub npm 注册表](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry)的用户可以在项目目录执行以下命令。
+
+```powershell
+npm install --registry=https://npm.pkg.github.com @vector-0-225/deepfish-desktop-pet@1.0.0
+npx deepfish-build --portable
+```
+
+也可以从 [Releases](https://github.com/VECTOR-0-225/DeepFish-Desktop-Pet/releases/latest) 下载同版 `.tgz`，用 `npm install .\文件名.tgz` 在本机安装。便携版输出到当前目录的 `.release` 下，按上方说明放置模型和 Core。安装包不会自动运行构建脚本。
+
 ## 从源码构建
 
 ### 1. 准备本地文件
@@ -48,7 +76,7 @@ node scripts/build.cjs
 .\dist\大肥鱼桌宠.exe
 ```
 
-构建时会下载并校验 Electron、PixiJS、pixi-live2d-display、MediaPipe 及人脸和手势识别文件，缓存放在 `.cache`。无需另行执行 `npm install`。构建产物位于 `dist`，请保持启动器与 `runtime` 在一起。移动模型后，更新路径并重新构建。
+构建时会下载并校验 Electron、PixiJS、pixi-live2d-display、MediaPipe 及人脸和手势识别文件，缓存放在 `.cache`。无需另行执行 `npm install`。构建产物位于 `dist`，请保持启动器与 `runtime` 在一起。启动时优先读取启动器旁的 `DeepSeek` 目录，再查找构建时配置的路径。
 
 ### 3. 运行测试
 

@@ -201,4 +201,4 @@ async function boot(){
  say('右键轻点打开面板 · 按住滑动摸头',5800)
  await pet.daily({op:'ready'})
 }
-boot().catch(e=>{console.error(e.message,e.stack);bubble.style.opacity=1;bubble.textContent='加载失败，请检查 G 盘模型和显卡。右键可退出。'})
+boot().catch(e=>{console.error(e.message,e.stack);bubble.style.opacity=1;bubble.textContent='加载失败，请检查模型、Cubism Core 和显卡。右键可退出。'})

@@ -1,5 +1,7 @@
 # Local builds, models and SDK files
 /.cache/
+/.release/
+/.npmrc
 /dist/
 /vendor/
 /runtime/

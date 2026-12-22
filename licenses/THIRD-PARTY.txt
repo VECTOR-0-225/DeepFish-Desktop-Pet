@@ -1,0 +1,25 @@
+DeepFish Desktop Pet · Third-party notices
+
+Rockau / DeepFish-desktop-pet
+Required Notice: Copyright (c) 2026 Rockau
+Adapted dialogue and motion data. See DeepFish-LICENSE.txt for terms and credits.
+https://github.com/Rockau/DeepFish-desktop-pet
+
+MediaPipe Tasks Vision 0.10.18, Face Landmarker and Gesture Recognizer
+Copyright Google LLC and contributors. See MediaPipe-LICENSE.txt.
+https://github.com/google-ai-edge/mediapipe
+https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker
+https://ai.google.dev/edge/mediapipe/solutions/vision/gesture_recognizer
+
+PixiJS 6.5.10 and pixi-live2d-display 0.4.0
+See runtime/resources/app/lib/Pixi-LICENSE.txt and Live2D-display-LICENSE.txt.
+The latter renderer was adapted to apply per-drawable multiply and screen colors.
+https://github.com/pixijs/pixijs
+https://github.com/guansss/pixi-live2d-display
+
+Electron 39.2.7 and Chromium
+See runtime/LICENSE and runtime/LICENSES.chromium.html.
+https://github.com/electron/electron
+
+The portable archive and npm package omit the character model and Live2D Cubism Core.
+The model and SDK must be obtained from their respective publishers and used under their terms.

@@ -2,7 +2,12 @@ const {app,powerMonitor,BrowserWindow,Menu,Tray,nativeImage,screen,protocol,sess
 const fs=require('fs'), path=require('path')
 const Look=require('./look')
 const Music=require('./music')
-const root=String.raw`G:\DeepSeek免费公皮\DeepSeek`
+const installDir=path.resolve(__dirname,'../../..')
+const localModel=path.join(installDir,'DeepSeek')
+const defaultModel=String.raw`G:\DeepSeek免费公皮\DeepSeek`
+const root=fs.existsSync(path.join(localModel,'大肥鱼.model3.json'))?localModel:defaultModel
+const builtInCore=path.join(__dirname,'lib','core.js')
+const coreFile=fs.existsSync(builtInCore)?builtInCore:path.join(installDir,'live2dcubismcore.min.js')
 const file=path.join(app.getPath('userData'),'position.json')
 const modes={follow:'看着我',mirror:'模仿双眼',mouse:'只跟随鼠标'}
 let prefs={h:500,top:true,full:false}
@@ -117,8 +122,14 @@ function menu(){
  item('回到右下角','home'),{type:'separator'},item('退出大肥鱼','quit')])
 }
 async function start(){
+ const missing=[]
+ if(!fs.existsSync(path.join(root,'大肥鱼.model3.json')))missing.push('角色模型  '+path.join(localModel,'大肥鱼.model3.json'))
+ if(!fs.existsSync(coreFile))missing.push('Cubism Core  '+coreFile)
+ if(missing.length){
+  dialog.showErrorBox('大肥鱼 · 首次启动','请按「使用说明.txt」准备以下文件，再重新启动。\n\n'+missing.join('\n\n'))
+  app.quit();return
+ }
  const icon=nativeImage.createFromPath(path.join(root,'大肥鱼.png'))
- if(!fs.existsSync(path.join(root,'大肥鱼.model3.json'))){dialog.showErrorBox('找不到大肥鱼','请检查 G 盘是否已连接，模型应位于 '+root);app.quit();return}
  protocol.handle('pet',async req=>{
   const u=new URL(req.url)
   if(u.host!=='local')return new Response(null,{status:403})
@@ -126,7 +137,7 @@ async function start(){
   const rel=model?name.slice(6):name
   if(!rel||rel.includes('\\')||rel.includes(':')||rel.split('/').includes('..')||!/\.(js|cjs|html|css|wasm|task|png|json|moc3)$/.test(rel))return new Response(null,{status:403})
   try{
-   const data=await fs.promises.readFile(path.join(model?root:__dirname,rel))
+   const data=await fs.promises.readFile(name==='lib/core.js'?coreFile:path.join(model?root:__dirname,rel))
    const type=({html:'text/html; charset=utf-8',js:'text/javascript',cjs:'text/javascript',wasm:'application/wasm',json:'application/json',css:'text/css',png:'image/png'})[rel.split('.').pop()]||'application/octet-stream'
    return new Response(data,{headers:{'Content-Type':type,'Content-Length':String(data.length)}})
   }catch{return new Response(null,{status:404})}

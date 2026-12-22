@@ -1,10 +1,23 @@
 {
-  "name": "deepfish-desktop-pet",
+  "name": "@vector-0-225/deepfish-desktop-pet",
   "version": "1.0.0",
-  "private": true,
-  "description": "大肥鱼 Windows Live2D 桌宠",
+  "description": "大肥鱼 Windows Live2D 桌宠源码及本地构建工具",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VECTOR-0-225/DeepFish-Desktop-Pet.git"
+  },
+  "homepage": "https://github.com/VECTOR-0-225/DeepFish-Desktop-Pet#readme",
+  "publishConfig": { "registry": "https://npm.pkg.github.com", "access": "public" },
+  "license": "SEE LICENSE IN licenses/DeepFish-LICENSE.txt",
+  "bin": { "deepfish-build": "scripts/build.cjs" },
+  "files": [
+    "src/*.css", "src/*.html", "src/*.js", "src/package.json", "src/rhythm.cpp",
+    "launcher/StartPet.cs", "scripts/build.cjs", "scripts/colors.cjs",
+    "licenses/*.txt", "docs/*.txt", "tests/*.cjs", "tests/*.js"
+  ],
   "scripts": {
     "build": "node scripts/build.cjs",
+    "build:portable": "node scripts/build.cjs --portable",
     "test": "node tests/test-daily.js && node tests/hand-check.cjs && node tests/trioUnit.cjs"
   },
   "engines": { "node": ">=20" }
