@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data:; worker-src 'self' blob:">
+<title>大肥鱼桌宠</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="model"></canvas>
+<svg id="glove" hidden aria-hidden="true" viewBox="0 0 76 82">
+ <path fill="#fdfefe" stroke="#4772a7" stroke-width="2.6" stroke-linejoin="round" d="M27 66Q20 64 14 56L4 43Q0 37 5 34Q9 31 14 36L19 41L16 18C15 9 25 8 27 17L29 29L29 9C29 0 41 0 41 9L41 28L43 11C44 3 55 4 55 13L54 32L58 22C61 15 70 18 69 26L66 48Q65 60 57 66L57 73Q42 80 27 73Z"/>
+ <path fill="#dcecff" d="M26 61Q51 70 63 48Q61 59 55 64L55 72Q41 77 29 72Z"/>
+ <rect x="24" y="65" width="36" height="12" rx="6" fill="#b7dcff" stroke="#4772a7" stroke-width="2.6"/>
+ <path d="M42 72L36 70L42 67L48 70Z" fill="white"/>
+</svg>
+<div id="spark" aria-hidden="true"></div>
+<div id="bubble">正在唤醒大肥鱼…</div>
+<button id="daily" title="打开日常工具"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 5-4"/></svg><span>日常工具</span></button>
+<aside id="notice" hidden role="alert">
+<button id="noticeText" title="查看详情"><strong></strong><span></span></button>
+<div><button id="later">5 分钟后</button><button id="next">开始休息</button><button id="got">知道了</button></div>
+</aside>
+<button id="eye" title="打开互动面板"><i></i><span>开启互动</span></button>
+<section hidden>
+<header><img src="model/大肥鱼.png"><div><b>大肥鱼</b><small id="status">摄像头已关闭</small></div><button id="dress">装扮与动作</button><button id="close" title="收起">×</button></header>
+<nav><button id="liveTab" aria-pressed="true">互动与手势</button><button id="idleTab" aria-pressed="false">待机与音乐</button></nav>
+<div id="livePane">
+<button id="camera">开启摄像头</button>
+<p id="tip">画面只在本机处理，不录制</p>
+<div class="modes" role="group" aria-label="跟随模式"><button id="follow">看着我</button><button id="mirror">模仿双眼</button><button id="mouse">只跟随鼠标</button></div>
+<h4>手势互动 <small>也可以点按试试</small></h4>
+<div id="demos"></div>
+</div>
+<div id="idlePane" hidden>
+ <div class="line"><strong>待机表演</strong><label><input type="checkbox" id="chime">整点报时</label></div>
+ <div class="line"><select id="interval" aria-label="待机频率">
+ <option value="0">安静 · 暂停待机</option><option value="15">每 15 秒</option><option value="30">每 30 秒</option><option value="60">每 1 分钟</option><option value="180">每 3 分钟</option><option value="300">每 5 分钟</option><option value="600">每 10 分钟</option>
+ </select><button id="tryIdle">试试小动作</button></div>
+ <div class="line"><select id="scene" aria-label="待机小剧场"></select><button id="tryScene">演小剧场</button></div>
+ <div class="line musicLine"><strong>随音乐摇摆</strong>
+ <select id="strength" aria-label="摇摆强度"><option value="soft">柔和</option><option value="normal">标准</option><option value="strong">激烈</option></select></div>
+ <div class="line sources"><label><input type="checkbox" id="players">音乐软件</label><label><input type="checkbox" id="web">浏览器网页</label></div>
+ <div class="line" id="listening" role="status"><span aria-hidden="true">♫</span><span id="musicState"></span></div>
+ <p>按住右键在头上来回移动，试试摸头</p>
+</div>
+<footer><button id="openDesk">日常</button><button id="full">全身</button><button id="top">置顶</button><button id="quit">退出</button></footer>
+</section>
+<script src="lib/core.js"></script><script src="lib/pixi.min.js"></script><script src="lib/cubism4.js"></script><script src="motion.js"></script><script src="camera.js"></script><script src="organizer.js"></script><script src="companion.js"></script><script src="life.js"></script><script src="repertoire.js"></script><script src="idle.js"></script><script src="stroke.js"></script><script src="dance.js"></script><script src="pet.js"></script>
+</body></html>

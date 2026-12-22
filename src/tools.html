@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'">
+<title>大肥鱼 · 日常工具</title>
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+<header><img src="model/大肥鱼.png" alt=""><b>日常工具</b><span id="today"></span><div class="flex"></div>
+<button type="button" id="min" aria-label="最小化" title="最小化">−</button><button type="button" id="close" aria-label="关闭面板" title="关闭面板，保留计时">×</button></header>
+<nav aria-label="工具"></nav>
+<main></main>
+<footer><button id="history"></button><span>关闭面板后，桌宠继续计时</span></footer>
+<div role="status" id="toast" hidden></div>
+<dialog><h3></h3><p></p><div class="row"><button id="cancel">取消</button><button id="confirm" class="red">删除</button></div></dialog>
+<script src="organizer.js"></script>
+<script src="tools.js"></script>
+</body></html>

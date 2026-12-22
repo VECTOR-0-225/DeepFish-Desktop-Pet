@@ -1,0 +1,34 @@
+# Local builds, models and SDK files
+/.cache/
+/dist/
+/vendor/
+/runtime/
+/DeepSeek/
+**/node_modules/
+*.moc3
+*.model3.json
+*.motion3.json
+*.physics3.json
+*.exp3.json
+*.cdi3.json
+*.task
+*.wasm
+*.asar
+*.exe
+*.dll
+*.zip
+*.tgz
+live2dcubismcore*.js
+**/lib/core.js
+
+# Local preferences, environment and diagnostics
+.env*
+*.pem
+*.key
+*.log
+daily.json*
+position.json*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

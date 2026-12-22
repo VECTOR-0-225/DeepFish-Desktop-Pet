@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+<title>大肥鱼 · 装扮与动作</title><link rel="stylesheet" href="dress.css"></head>
+<body>
+<header><img src="model/大肥鱼.png" alt=""><div><h1>装扮与动作</h1><div id="saved" role="status">点选即生效 · 自动保存</div></div><button id="close" title="关闭" aria-label="关闭">×</button></header>
+<main>
+<section>
+<h2>眼镜 <small>自动模式随专注和提醒切换</small></h2>
+<div id="glass" class="grid" role="group" aria-label="眼镜"></div>
+<h2>搭配 <button id="view"></button></h2>
+<div id="extra" class="grid" role="group" aria-label="可以多选"></div>
+</section>
+<section>
+<h2>表情动作 <small>点一下，表演一次</small></h2>
+<div id="play" class="grid"></div>
+</section>
+<section><h2>待机动作 <small id="pace"></small></h2>
+<div id="energy" class="grid" role="group" aria-label="待机频率"></div></section>
+</main>
+<footer><button id="reset">恢复默认装扮</button><button id="done">完成</button></footer>
+<script src="look.js"></script><script src="dress.js"></script></body></html>
